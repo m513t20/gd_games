@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://537bak6ypk2y"]
+
+[ext_resource type="PackedScene" uid="uid://cta86jp0lmhke" path="res://scenes/character_body_2d.tscn" id="1_o5qli"]
+
+[node name="Node2D" type="Node2D" unique_id=2000523728]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=521918277]
+offset_right = 1153.0
+offset_bottom = 647.0
+
+[node name="CharacterBody2D" parent="." unique_id=445647955 instance=ExtResource("1_o5qli")]
+position = Vector2(533, 310)
