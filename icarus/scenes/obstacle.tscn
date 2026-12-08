@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bcxhcssdba5cj"]
+
+[ext_resource type="Script" uid="uid://cptpcbl64gyox" path="res://scripts/obstacle.gd" id="1_7ukg5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bwjq3"]
+size = Vector2(32, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bg48a"]
+size = Vector2(32, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ukg5"]
+size = Vector2(64, 8)
+
+[node name="Obstacle" type="Node2D" unique_id=1295497526]
+script = ExtResource("1_7ukg5")
+
+[node name="UpperTube" type="Node2D" parent="." unique_id=247708555]
+
+[node name="ColorRect" type="ColorRect" parent="UpperTube" unique_id=631589572]
+offset_left = -16.0
+offset_top = -232.0
+offset_right = 16.0
+offset_bottom = -32.0
+color = Color(0, 0.4644674, 0.14226434, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="UpperTube/ColorRect" unique_id=1378707972]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperTube/ColorRect/StaticBody2D" unique_id=248028213]
+position = Vector2(16, 100)
+shape = SubResource("RectangleShape2D_bwjq3")
+
+[node name="LowerTube" type="Node2D" parent="." unique_id=1321163311]
+
+[node name="ColorRect" type="ColorRect" parent="LowerTube" unique_id=2106352962]
+offset_left = -16.0
+offset_top = 32.0
+offset_right = 16.0
+offset_bottom = 232.0
+color = Color(0, 0.4627451, 0.14117648, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="LowerTube/ColorRect" unique_id=1504764964]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerTube/ColorRect/StaticBody2D" unique_id=68172679]
+position = Vector2(16, 100)
+shape = SubResource("RectangleShape2D_bg48a")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1217689660]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=224833302]
+position = Vector2(20, 2.6226832e-07)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_7ukg5")

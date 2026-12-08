@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dr5tux0sbekcf"]
+
+[ext_resource type="Texture2D" uid="uid://xh4f4s82cw1b" path="res://assets/double_jump.png" id="1_gpfgi"]
+[ext_resource type="Script" uid="uid://2who67gimas" path="res://scripts/icarus.gd" id="1_ib4r3"]
+[ext_resource type="Texture2D" uid="uid://2ed2nja2cs6x" path="res://assets/fall.png" id="2_qxjfs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3gho"]
+atlas = ExtResource("2_qxjfs")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62dar"]
+atlas = ExtResource("1_gpfgi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ib4r3"]
+atlas = ExtResource("1_gpfgi")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxjfs"]
+atlas = ExtResource("1_gpfgi")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgqir"]
+atlas = ExtResource("1_gpfgi")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pq5x"]
+atlas = ExtResource("1_gpfgi")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10dhn"]
+atlas = ExtResource("1_gpfgi")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rnhaa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3gho")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62dar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ib4r3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxjfs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgqir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4pq5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10dhn")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 15.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w3gho"]
+radius = 8.0
+height = 22.0
+
+[node name="Icarus" type="CharacterBody2D" unique_id=1801001115]
+script = ExtResource("1_ib4r3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1160937241]
+sprite_frames = SubResource("SpriteFrames_rnhaa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75533505]
+position = Vector2(1, 1)
+shape = SubResource("CapsuleShape2D_w3gho")
