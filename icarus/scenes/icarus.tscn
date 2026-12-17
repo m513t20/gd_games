@@ -1,51 +1,59 @@
 [gd_scene format=3 uid="uid://dr5tux0sbekcf"]
 
-[ext_resource type="Texture2D" uid="uid://xh4f4s82cw1b" path="res://assets/double_jump.png" id="1_gpfgi"]
 [ext_resource type="Script" uid="uid://2who67gimas" path="res://scripts/icarus.gd" id="1_ib4r3"]
-[ext_resource type="Texture2D" uid="uid://2ed2nja2cs6x" path="res://assets/fall.png" id="2_qxjfs"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w3gho"]
-atlas = ExtResource("2_qxjfs")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="Texture2D" uid="uid://bixrk25ygyegd" path="res://assets/icarus.png" id="2_62dar"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_62dar"]
-atlas = ExtResource("1_gpfgi")
-region = Rect2(0, 0, 32, 32)
+atlas = ExtResource("2_62dar")
+region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ib4r3"]
-atlas = ExtResource("1_gpfgi")
-region = Rect2(32, 0, 32, 32)
+atlas = ExtResource("2_62dar")
+region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qxjfs"]
-atlas = ExtResource("1_gpfgi")
-region = Rect2(64, 0, 32, 32)
+atlas = ExtResource("2_62dar")
+region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mgqir"]
-atlas = ExtResource("1_gpfgi")
-region = Rect2(96, 0, 32, 32)
+atlas = ExtResource("2_62dar")
+region = Rect2(384, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4pq5x"]
-atlas = ExtResource("1_gpfgi")
-region = Rect2(128, 0, 32, 32)
+atlas = ExtResource("2_62dar")
+region = Rect2(448, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_10dhn"]
-atlas = ExtResource("1_gpfgi")
-region = Rect2(160, 0, 32, 32)
+atlas = ExtResource("2_62dar")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3gho"]
+atlas = ExtResource("2_62dar")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kre1x"]
+atlas = ExtResource("2_62dar")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tariw"]
+atlas = ExtResource("2_62dar")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6ix3"]
+atlas = ExtResource("2_62dar")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rnhaa"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_w3gho")
+"texture": SubResource("AtlasTexture_62dar")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_62dar")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ib4r3")
 }, {
@@ -60,14 +68,26 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_10dhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3gho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kre1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tariw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6ix3")
 }],
 "loop": 1,
 "name": &"fly",
-"speed": 15.0
+"speed": 30.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w3gho"]
-radius = 8.0
+radius = 11.0
 height = 22.0
 
 [node name="Icarus" type="CharacterBody2D" unique_id=1801001115]
@@ -75,7 +95,10 @@ script = ExtResource("1_ib4r3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1160937241]
 sprite_frames = SubResource("SpriteFrames_rnhaa")
+animation = &"fly"
+frame_progress = 0.19508983
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75533505]
-position = Vector2(1, 1)
+position = Vector2(6, 3)
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_w3gho")
