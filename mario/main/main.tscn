@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cuao5f2r2bnwy"]
+
+[ext_resource type="Script" uid="uid://dhsxd1goevive" path="res://main/main.gd" id="1_53q0u"]
+
+[node name="Main" type="Node2D" unique_id=241051351]
+script = ExtResource("1_53q0u")
+
+[node name="World" type="Node2D" parent="." unique_id=885300362]
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=1672273900]

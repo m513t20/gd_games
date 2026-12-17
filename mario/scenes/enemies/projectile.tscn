@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://chlpxsevprmpc"]
+
+[ext_resource type="Script" uid="uid://dhg6jd1kb57i" path="res://scenes/enemies/projectile.gd" id="1_a3hgl"]
+[ext_resource type="Texture2D" uid="uid://dvu7usp47yt17" path="res://assets/demon/projectile.png" id="2_jb4xq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bwjq3"]
+
+[node name="Projectile" type="Area2D" unique_id=494338082]
+collision_mask = 7
+script = ExtResource("1_a3hgl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2077690097]
+texture = ExtResource("2_jb4xq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652080503]
+position = Vector2(-8, 3)
+shape = SubResource("CircleShape2D_bwjq3")
+debug_color = Color(0.9317671, 2.9359759e-05, 0.6534741, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
