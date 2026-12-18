@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="code"]
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="bg"]
+[ext_resource type="PackedScene" path="res://scenes/menu.tscn" id="menu"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("code")
+
+[node name="Background" parent="." instance=ExtResource("bg")]
+position = Vector2(0, 0)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="HUD"]
+visible = false
+offset_top = 23
+offset_right = 1280
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 25
+text = "Прицел"
+
+[node name="Menu" parent="." instance=ExtResource("menu")]
+
+[connection signal="pressed" from="Menu/Center/Buttons/Play" to="." method="play"]
+
+

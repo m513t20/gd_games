@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/background/sun.png" id="sun"]
+[ext_resource type="Texture2D" path="res://assets/background/clouds/cloud1.png" id="Far0"]
+[ext_resource type="Texture2D" path="res://assets/background/clouds/cloud2.png" id="Far1"]
+[ext_resource type="Texture2D" path="res://assets/background/clouds/cloud3.png" id="Far2"]
+[ext_resource type="Texture2D" path="res://assets/background/clouds/cloud4.png" id="Far3"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree20.png" id="Middle0"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree21.png" id="Middle1"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree22.png" id="Middle2"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree23.png" id="Middle3"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree24.png" id="Middle4"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree25.png" id="Middle5"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree26.png" id="Middle6"]
+[ext_resource type="Texture2D" path="res://assets/background/trees/tree27.png" id="Middle7"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass1.png" id="Near0"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass2.png" id="Near1"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass3.png" id="Near2"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass4.png" id="Near3"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass5.png" id="Near4"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass6.png" id="Near5"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass1.png" id="Near6"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass2.png" id="Near7"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass3.png" id="Near8"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass4.png" id="Near9"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass5.png" id="Near10"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass6.png" id="Near11"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass1.png" id="Near12"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass2.png" id="Near13"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass3.png" id="Near14"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass4.png" id="Near15"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass5.png" id="Near16"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass6.png" id="Near17"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass1.png" id="Near18"]
+[ext_resource type="Texture2D" path="res://assets/background/grass/grass2.png" id="Near19"]
+
+[node name="Background" type="Node2D"]
+[node name="Sky" type="ColorRect" parent="."]
+offset_right = 2200.0
+offset_bottom = 720.0
+color = Color(0.44, 0.81, 0.97, 1)
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(1280, 0)
+
+[node name="Sun" type="Sprite2D" parent="Far"]
+position = Vector2(970, 137)
+scale = Vector2(2, 2)
+texture = ExtResource("sun")
+
+[node name="Far0" type="Sprite2D" parent="Far"]
+position = Vector2(130, 160)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("Far0")
+
+[node name="Far1" type="Sprite2D" parent="Far"]
+position = Vector2(445, 255)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("Far1")
+
+[node name="Far2" type="Sprite2D" parent="Far"]
+position = Vector2(760, 124)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("Far2")
+
+[node name="Far3" type="Sprite2D" parent="Far"]
+position = Vector2(1075, 218)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("Far3")
+
+[node name="Middle" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(1280, 0)
+
+[node name="Middle0" type="Sprite2D" parent="Middle"]
+position = Vector2(52, 570)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("Middle0")
+
+[node name="Middle1" type="Sprite2D" parent="Middle"]
+position = Vector2(139, 570)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("Middle1")
+
+[node name="Middle2" type="Sprite2D" parent="Middle"]
+position = Vector2(446, 570)
+scale = Vector2(1, 1)
+texture = ExtResource("Middle2")
+
+[node name="Middle3" type="Sprite2D" parent="Middle"]
+position = Vector2(543, 570)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("Middle3")
+
+[node name="Middle4" type="Sprite2D" parent="Middle"]
+position = Vector2(765, 570)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("Middle4")
+
+[node name="Middle5" type="Sprite2D" parent="Middle"]
+position = Vector2(817, 570)
+scale = Vector2(1, 1)
+texture = ExtResource("Middle5")
+
+[node name="Middle6" type="Sprite2D" parent="Middle"]
+position = Vector2(1190, 570)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("Middle6")
+
+[node name="Middle7" type="Sprite2D" parent="Middle"]
+position = Vector2(1250, 570)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("Middle7")
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.75, 0.75)
+repeat_size = Vector2(1280, 0)
+
+[node name="Near0" type="Sprite2D" parent="Near"]
+position = Vector2(30, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near0")
+
+[node name="Near1" type="Sprite2D" parent="Near"]
+position = Vector2(94, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near1")
+
+[node name="Near2" type="Sprite2D" parent="Near"]
+position = Vector2(158, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near2")
+
+[node name="Near3" type="Sprite2D" parent="Near"]
+position = Vector2(222, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near3")
+
+[node name="Near4" type="Sprite2D" parent="Near"]
+position = Vector2(286, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near4")
+
+[node name="Near5" type="Sprite2D" parent="Near"]
+position = Vector2(350, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near5")
+
+[node name="Near6" type="Sprite2D" parent="Near"]
+position = Vector2(414, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near6")
+
+[node name="Near7" type="Sprite2D" parent="Near"]
+position = Vector2(478, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near7")
+
+[node name="Near8" type="Sprite2D" parent="Near"]
+position = Vector2(542, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near8")
+
+[node name="Near9" type="Sprite2D" parent="Near"]
+position = Vector2(606, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near9")
+
+[node name="Near10" type="Sprite2D" parent="Near"]
+position = Vector2(670, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near10")
+
+[node name="Near11" type="Sprite2D" parent="Near"]
+position = Vector2(734, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near11")
+
+[node name="Near12" type="Sprite2D" parent="Near"]
+position = Vector2(798, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near12")
+
+[node name="Near13" type="Sprite2D" parent="Near"]
+position = Vector2(862, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near13")
+
+[node name="Near14" type="Sprite2D" parent="Near"]
+position = Vector2(926, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near14")
+
+[node name="Near15" type="Sprite2D" parent="Near"]
+position = Vector2(990, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near15")
+
+[node name="Near16" type="Sprite2D" parent="Near"]
+position = Vector2(1054, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near16")
+
+[node name="Near17" type="Sprite2D" parent="Near"]
+position = Vector2(1118, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near17")
+
+[node name="Near18" type="Sprite2D" parent="Near"]
+position = Vector2(1182, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near18")
+
+[node name="Near19" type="Sprite2D" parent="Near"]
+position = Vector2(1246, 630)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("Near19")
+
+[node name="Soil" type="ColorRect" parent="."]
+offset_top = 640
+offset_right = 2200
+offset_bottom = 720
+color = Color(0.62, 0.36, 0.21, 1)
+
+[node name="Turf" type="ColorRect" parent="."]
+offset_top = 640
+offset_right = 2200
+offset_bottom = 658
+color = Color(0.49, 0.78, 0.23, 1)
+
+
+
