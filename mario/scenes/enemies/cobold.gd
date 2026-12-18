@@ -1,35 +1,27 @@
-extends CharacterBody2D
+extends BaseEnemy
 
 const possesion_name = "cobold"
 
-@onready var collision: CollisionShape2D = $CollisionShape2D
-@onready var sprite: AnimatedSprite2D = $Flippable/AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var attack_shape = $Flippable/Attack/CollisionShape2D
-@onready var to_flip: Node2D = $Flippable
 
-@export var attack_cooldown: float = 2.0
 @export var patrolling: bool = false
 
-var facing_right: bool = true
 var collision_abs_position_x: int
-var attack_timer: float = attack_cooldown
 var is_attacking = false
 var patrol_origin_x: float
 var patrol_dir: int = 1
 var is_initialized: bool = false
 
 func _ready() -> void:
+	attack_timer = attack_cooldown
 	collision_abs_position_x = abs(collision.position.x)
 	sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	attack_timer -= delta
-	if attack_timer <= 0:
-		attack()
-		attack_timer = attack_cooldown
+	process_attack(delta)
 	move()
 	move_and_slide()
 

@@ -186,16 +186,17 @@ animations = [{
 "texture": SubResource("AtlasTexture_ch0l8")
 }],
 "loop": 1,
-"name": &"move",
+"name": &"walk",
 "speed": 12.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jgs68"]
 radius = 14.866069
 
-[node name="Demon" type="CharacterBody2D" unique_id=1796888904]
+[node name="Demon" type="CharacterBody2D" unique_id=1796888904 node_paths=PackedStringArray("sprite")]
 collision_layer = 2
 script = ExtResource("1_x31a8")
+sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1824983313]
 sprite_frames = SubResource("SpriteFrames_bwjq3")

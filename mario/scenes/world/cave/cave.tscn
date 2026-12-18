@@ -1146,11 +1146,14 @@ attack_cooldown = 5.0
 [node name="Cobold" parent="Enemies/Group1" unique_id=1145361845 instance=ExtResource("9_2hjx4")]
 position = Vector2(2179, 601)
 scale = Vector2(-1, 1)
+patrolling = false
+attack_cooldown = 2.0
 
 [node name="Cobold2" parent="Enemies/Group1" unique_id=1402032528 instance=ExtResource("9_2hjx4")]
 position = Vector2(790, 569)
 scale = Vector2(-1, 1)
 patrolling = true
+attack_cooldown = 2.0
 
 [node name="Triggers" type="Node2D" parent="." unique_id=795014831]
 

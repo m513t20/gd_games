@@ -24,10 +24,12 @@ func _on_pit_body_entered(body: Node2D) -> void:
 func _on_spawn_trigger_body_entered(body: Node2D, source: Area2D) -> void:
 	if not body is BasePlayer:
 		return
+	_spawn.call_deferred(source)
+
+func _spawn(source: Area2D) -> void:
 	var scene_instance = source.enemy_scene.instantiate()
 	enemies.add_child(scene_instance)
 	source.queue_free()
-
 
 func _on_game_over_body_entered(body: Node2D) -> void:
 	if not body is BasePlayer:

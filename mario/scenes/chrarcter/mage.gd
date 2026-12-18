@@ -41,9 +41,6 @@ func _physics_process(delta: float) -> void:
 		base_process(delta)
 		can_dash = can_dash if can_dash else  is_on_floor()
 
-func flip():
-	to_flip.scale.x = 1 if facing_right else -1
-
 func action(event: InputEvent):
 	if not can_dash or not event.is_action_pressed("special_1"):
 		return
@@ -70,7 +67,7 @@ func die() -> void:
 
 func _on_charge_damage_area_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and body.has_method("die"):
-		body.die()
+		body.die.call_deferred()
 		dash_timer += dash_time / 2
 	elif body is StaticBody2D and body.has_method("destroy"):
 		body.destroy()

@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends BaseActor
 class_name BasePlayer
 
 signal possesed
@@ -9,12 +9,9 @@ var max_health = 3
 var current_health
 var speed = 300.0
 var jump_velocity = -400.0
-var facing_right: bool = true
 var action_desc: String
 var special_desc: String
 @export var gravity_scale: float = 1.0
-@export var sprite: AnimatedSprite2D
-@export var to_flip: Node2D
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("special_1"):
@@ -57,16 +54,10 @@ func damage():
 	current_health -= 1
 	request_health_update()
 	if current_health <= 0:
-		die()
+		die.call_deferred()
 
 func request_health_update():
 	health_updated.emit(max_health, current_health)
-
-func die():
-	pass
-
-func flip():
-	pass
 
 func action(event: InputEvent):
 	pass

@@ -19,7 +19,6 @@ func _ready() -> void:
 	max_health = 2
 	current_health = max_health
 	sprite.play("idle")
-	print(to_flip.scale)
 
 func _physics_process(delta: float) -> void:
 	if is_attacking:

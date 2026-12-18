@@ -6,7 +6,7 @@ var posessed_path: String = "res://scenes/chrarcter/player_%s.tscn"
 var player: BasePlayer
 
 func _setup_mage():
-	player.possesed.connect(posses_character)
+	player.possesed.connect(posses_character.call_deferred)
 	player.respawn.connect(spawn_player)
 	player.health_updated.connect(ui.update_health)
 	player.request_health_update()
