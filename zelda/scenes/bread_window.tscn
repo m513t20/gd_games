@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://de0d64serkplu"]
+
+[ext_resource type="Script" uid="uid://cwhcbgugj8l1n" path="res://scripts/Window/bread_window.gd" id="1_qq6bx"]
+[ext_resource type="Resource" uid="uid://cu2csx1qrtp3y" path="res://file_system/bread.tres" id="2_kahdh"]
+
+[node name="Bread_window" type="CanvasLayer" unique_id=1481271609]
+script = ExtResource("1_qq6bx")
+item = ExtResource("2_kahdh")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=127726468]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=2053204776]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=147442553]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1304764589]
+layout_mode = 2
+text = "Хлебный"
+
+[node name="Credit" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=658792029]
+layout_mode = 2
+text = "Долг: 0"
+
+[node name="Get_bread" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=263237070]
+layout_mode = 2
+text = "Взять буханку в долг"
+
+[node name="Give" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=522706965]
+layout_mode = 2
+text = "Вернуть долг"
+
+[node name="Result" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=848128243]
+layout_mode = 2

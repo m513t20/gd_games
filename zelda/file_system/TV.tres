@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cq37sequi4jxi"]
+
+[ext_resource type="Texture2D" uid="uid://c66p4eqyvwl7m" path="res://assets/items/tv.png" id="1_bmaox"]
+[ext_resource type="Script" uid="uid://bsnqm7gbdm22h" path="res://scripts/Inventory/item_data.gd" id="2_bmaox"]
+
+[resource]
+script = ExtResource("2_bmaox")
+id = &"2"
+display_name = "Телевизор"
+icon = ExtResource("1_bmaox")
+max_stack = 1
+price = 40
+metadata/_custom_type_script = "uid://bsnqm7gbdm22h"

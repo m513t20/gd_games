@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cu2csx1qrtp3y"]
+
+[ext_resource type="Texture2D" uid="uid://dt3fgiwofdi5l" path="res://assets/items/bread.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://bsnqm7gbdm22h" path="res://scripts/Inventory/item_data.gd" id="2_script"]
+
+[resource]
+script = ExtResource("2_script")
+id = &"bread"
+display_name = "Хлеб"
+icon = ExtResource("1_icon")
+max_stack = 10
+price = 5
+metadata/_custom_type_script = "uid://bsnqm7gbdm22h"

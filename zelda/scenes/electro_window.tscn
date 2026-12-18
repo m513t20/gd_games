@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c0h67ohhyrqjm"]
+
+[ext_resource type="Script" uid="uid://vyjlevh76blw" path="res://scripts/Inventory/storage_grid.gd" id="1_0dlen"]
+[ext_resource type="Script" uid="uid://bywcpfnbqvolt" path="res://scripts/Window/electro_window.gd" id="1_mqe12"]
+[ext_resource type="Script" uid="uid://bsnqm7gbdm22h" path="res://scripts/Inventory/item_data.gd" id="2_smdiy"]
+[ext_resource type="Resource" uid="uid://ckmxetk6brgv5" path="res://file_system/laptop.tres" id="3_xqux5"]
+[ext_resource type="Resource" uid="uid://fy4eyu70csjs" path="res://file_system/microwave.tres" id="4_1q1qw"]
+[ext_resource type="Resource" uid="uid://c8j6oaojeh65j" path="res://file_system/phone.tres" id="5_fgqhr"]
+[ext_resource type="Resource" uid="uid://cq37sequi4jxi" path="res://file_system/TV.tres" id="6_fa8pi"]
+
+[node name="electro_window" type="CanvasLayer" unique_id=239656693]
+script = ExtResource("1_mqe12")
+goods = Array[ExtResource("2_smdiy")]([ExtResource("3_xqux5"), ExtResource("4_1q1qw"), ExtResource("5_fgqhr"), ExtResource("6_fa8pi")])
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=276941582]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=266351215]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=487495451]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1673924776]
+layout_mode = 2
+text = "Электро"
+
+[node name="Balance" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1621827131]
+layout_mode = 2
+
+[node name="BuyList" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1984905779]
+layout_mode = 2
+
+[node name="Bagage" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1014726616]
+layout_mode = 2
+text = "Клик - продать"
+
+[node name="GridBag" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1852657688]
+layout_mode = 2
+columns = 5
+script = ExtResource("1_0dlen")
+
+[node name="Result" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1136048873]
+layout_mode = 2
