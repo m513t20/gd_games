@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://daa7jpbs84mi"]
+
+[ext_resource type="Script" uid="uid://de4k4ahcvdg7v" path="res://scenes/ui/menu.gd" id="1_c2n5p"]
+[ext_resource type="Theme" uid="uid://cixwgfe6mu83c" path="res://assets/menu_theme.tres" id="1_wedc3"]
+[ext_resource type="FontFile" uid="uid://p5gnibe75r0c" path="res://assets/fonts/Sta.Toasty_font .ttf" id="2_c2n5p"]
+
+[sub_resource type="Theme" id="Theme_hqjoi"]
+default_font = ExtResource("2_c2n5p")
+
+[sub_resource type="Theme" id="Theme_m72v5"]
+default_font = ExtResource("2_c2n5p")
+
+[node name="Menu" type="Node2D" unique_id=674100295]
+process_mode = 3
+script = ExtResource("1_c2n5p")
+
+[node name="Panel" type="Panel" parent="." unique_id=1915609394]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel" unique_id=775784013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer" unique_id=1936213815]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="Menu" type="Label" parent="Panel/CenterContainer/VBoxContainer" unique_id=2128010110]
+layout_mode = 2
+theme = ExtResource("1_wedc3")
+text = "Menu"
+paragraph_separator = "\\"
+
+[node name="Play" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=647849543]
+layout_mode = 2
+theme = SubResource("Theme_hqjoi")
+text = "Play"
+
+[node name="Exit" type="Button" parent="Panel/CenterContainer/VBoxContainer" unique_id=2129943437]
+layout_mode = 2
+theme = SubResource("Theme_m72v5")
+text = "Exit"
+
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Panel/CenterContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
