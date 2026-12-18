@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://m8b08rj3ow18"]
+
+[ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="1_ball"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="2_main"]
+[ext_resource type="PackedScene" path="res://scenes/paddle.tscn" id="3_paddle"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(1152, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(16, 648)
+
+[node name="Main" type="Node2D" unique_id=2014288634]
+script = ExtResource("2_main")
+
+[node name="Walls" type="Node2D" parent="." unique_id=1901064771]
+
+[node name="Top" type="StaticBody2D" parent="Walls" unique_id=1550110959]
+position = Vector2(576, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top" unique_id=812041188]
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Top" unique_id=1304498488]
+offset_left = -576.0
+offset_top = -8.0
+offset_right = 576.0
+offset_bottom = 8.0
+
+[node name="Bottom" type="StaticBody2D" parent="Walls" unique_id=68030063]
+position = Vector2(576, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom" unique_id=172898051]
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Bottom" unique_id=668949692]
+offset_left = -576.0
+offset_top = -8.0
+offset_right = 576.0
+offset_bottom = 8.0
+
+[node name="Left" type="StaticBody2D" parent="Walls" unique_id=546648876 groups=["left_goal"]]
+position = Vector2(-8, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left" unique_id=1647099283]
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Right" type="StaticBody2D" parent="Walls" unique_id=108002990 groups=["right_goal"]]
+position = Vector2(1160, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right" unique_id=1260457041]
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Ball" parent="." unique_id=501387074 instance=ExtResource("1_ball")]
+position = Vector2(576, 324)
+
+[node name="LeftPaddle" parent="." instance=ExtResource("3_paddle")]
+position = Vector2(48, 324)
+
+[node name="RightPaddle" parent="." instance=ExtResource("3_paddle")]
+position = Vector2(1104, 324)
+move_up = &"right_up"
+move_down = &"right_down"
+
+[node name="ServeTimer" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="LeftScore" type="Label" parent="HUD"]
+offset_left = 320.0
+offset_top = 32.0
+offset_right = 552.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 2
+
+[node name="Separator" type="Label" parent="HUD"]
+offset_left = 552.0
+offset_top = 32.0
+offset_right = 600.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 48
+text = ":"
+horizontal_alignment = 1
+
+[node name="RightScore" type="Label" parent="HUD"]
+offset_left = 600.0
+offset_top = 32.0
+offset_right = 832.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 48
+text = "0"
+
+[node name="LeftControls" type="Label" parent="HUD"]
+offset_left = 32.0
+offset_top = 596.0
+offset_right = 160.0
+offset_bottom = 624.0
+theme_override_font_sizes/font_size = 20
+text = "W / S"
+
+[node name="RightControls" type="Label" parent="HUD"]
+offset_left = 992.0
+offset_top = 596.0
+offset_right = 1120.0
+offset_bottom = 624.0
+theme_override_font_sizes/font_size = 20
+text = "↑ / ↓"
+horizontal_alignment = 2
+
+[node name="Menu" type="CanvasLayer" parent="."]
+
+[node name="Center" type="CenterContainer" parent="Menu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Buttons" type="VBoxContainer" parent="Menu/Center"]
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Menu/Center/Buttons"]
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 1
+text = "Подача до пяти"
+
+[node name="Rules" type="Label" parent="Menu/Center/Buttons"]
+horizontal_alignment = 1
+text = "Матч до 5 очков"
+
+[node name="Solo" type="Button" parent="Menu/Center/Buttons"]
+text = "Против компьютера"
+
+[node name="Duel" type="Button" parent="Menu/Center/Buttons"]
+text = "Вдвоём"
