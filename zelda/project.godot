@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ZeldaN"
-run/main_scene="uid://qer2c5qwjjuh"
+run/main_scene="uid://cvk62a5bxmo48"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

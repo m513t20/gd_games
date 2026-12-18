@@ -9,6 +9,8 @@ var current_level: Node2D
 
 func _set_world(node: Node2D):
 	world = node
+	current_level = null
+
 
 func _set_player(character: CharacterBody2D):
 	player = character
@@ -26,4 +28,6 @@ func _load_level(name: String):
 		node._place_character(player)
 	if name == "apartment":
 		Inventory.seller_angry = false
+
+
 		

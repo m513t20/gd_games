@@ -12,6 +12,8 @@ var facing := Vector2.DOWN
 
 signal hp_changed
 
+var knockback := Vector2.ZERO
+
 const MAX_HP := 100
 var hp := MAX_HP
 
@@ -24,7 +26,14 @@ func _ready() -> void:
 
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	
+	if knockback != Vector2.ZERO:
+		velocity = knockback
+		move_and_slide()
+		knockback = knockback.move_toward(Vector2.ZERO, 1600 * delta)
+		return
+	
 	if playback.get_current_node() == &"attack":
 		return
 
@@ -34,6 +43,7 @@ func _physics_process(_delta: float) -> void:
 		velocity = Vector2.ZERO
 		playback.travel("attack")
 		tree.advance(0.0) 
+		_punch()
 		return
 
 
@@ -64,10 +74,19 @@ func _mouse_side() -> Vector2:
 		return Vector2(signf(to_mouse.x), 0.0)
 	return Vector2(0.0, signf(to_mouse.y))
 	
-func take_damage(amount: int): 
+func take_damage(amount: int, from: Vector2): 
 	hp = maxi(0,hp-amount)
+	knockback = (global_position - from).normalized() * 400
 	hp_changed.emit()
+	if hp == 0:
+		get_tree().change_scene_to_file.call_deferred("res://scenes/menu.tscn")
 
 func _update_hp_bar():
 	helthBar.value = hp
 	hp_label.text = str(hp)
+
+func _punch() -> void:
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		var to_enemy: Vector2 = enemy.global_position - global_position
+		if to_enemy.length() <= 70 and facing.dot(to_enemy.normalized()) > 0.5:
+			enemy.take_damage(10, global_position)

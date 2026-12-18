@@ -34,3 +34,13 @@ func add_credit(amount: int) -> void:
 		seller_angry = false
 	
 	changed.emit()
+
+func reset() -> void:
+	setup(SLOT_COUNT)        
+	coins = 50
+	credit = 0
+	seller_angry = false
+	taken.clear()      
+	for s in storages.values():
+		s.queue_free()
+	storages.clear()
