@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://0bd7f7euqgyn" path="res://assets/guy.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dxr7rqdt82ubl" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Resource" uid="uid://cu2csx1qrtp3y" path="res://file_system/bread.tres" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://rjlnsbcfoknh" path="res://assets/guy_attack.png" id="2_g2els"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3vyb7"]
@@ -1091,6 +1092,7 @@ scale = Vector2(3, 3)
 script = ExtResource("1_qhqgy")
 walk_speed = 160.0
 run_speed = 300.0
+bread = ExtResource("2_dqkch")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=223170101]
 y_sort_enabled = true
@@ -1124,7 +1126,7 @@ offset_bottom = 62.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_hpfill")
 show_percentage = false
 
-[node name="Value" type="Label" parent="CanvasLayer/Helthbar"]
+[node name="Value" type="Label" parent="CanvasLayer/Helthbar" unique_id=690392946]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

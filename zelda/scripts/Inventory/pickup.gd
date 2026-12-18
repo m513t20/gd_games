@@ -39,15 +39,14 @@ func _on_body_exited(body: Node) -> void:
 func _process(_delta: float) -> void:
 	if not (player_near and item and Input.is_action_just_pressed("action")):
 		return
-		
+
 	var key = str(get_path())
 	if  not Inventory.taken.has(key):
 		var left = Inventory.add_item(item)
 		if left == 0:
 			Inventory.taken[key] = true
 			sprite.visible = false
-			
+
 	elif Inventory.remove_item(item):
 		Inventory.taken.erase(key)
 		sprite.visible = true
-			

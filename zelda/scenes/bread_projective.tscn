@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dwy5sou16aw55"]
+
+[ext_resource type="Script" uid="uid://bkb1n4jipdfc7" path="res://scripts/bread_projective.gd" id="1_aqxln"]
+[ext_resource type="Texture2D" uid="uid://dt3fgiwofdi5l" path="res://assets/items/bread.png" id="1_f6g43"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aqxln"]
+height = 58.0
+
+[node name="BreadProjective" type="Area2D" unique_id=1732309164]
+script = ExtResource("1_aqxln")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1830138921]
+texture = ExtResource("1_f6g43")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=777446486]
+position = Vector2(0, 17)
+shape = SubResource("CapsuleShape2D_aqxln")

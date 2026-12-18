@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xf7x18kknfvd"
-path="res://.godot/imported/mom_attack.png-bcedad617b77573280e6dfbec5ae3c4a.ctex"
+uid="uid://co8nkxyur04ub"
+path="res://.godot/imported/Grass.png-c2e65a72ef40a48eba4a5d1ca58c7e11.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mom_attack.png"
-dest_files=["res://.godot/imported/mom_attack.png-bcedad617b77573280e6dfbec5ae3c4a.ctex"]
+source_file="res://assets/park/Grass.png"
+dest_files=["res://.godot/imported/Grass.png-c2e65a72ef40a48eba4a5d1ca58c7e11.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwory4qq3e5q2"
-path="res://.godot/imported/mom.png-c5d90f901400d8088143cd6d7d221b80.ctex"
+uid="uid://2igoaw85pu4x"
+path="res://.godot/imported/Water.png-59085a3968cec55f56ccf48686500bf8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mom.png"
-dest_files=["res://.godot/imported/mom.png-c5d90f901400d8088143cd6d7d221b80.ctex"]
+source_file="res://assets/park/Water.png"
+dest_files=["res://.godot/imported/Water.png-59085a3968cec55f56ccf48686500bf8.ctex"]
 
 [params]
 

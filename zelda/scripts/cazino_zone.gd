@@ -1,8 +1,7 @@
 extends Area2D
 
 var player_near := false
-#const CasinoWindow := preload("res://scenes/casino_window.tscn")
-@export var window_scene: PackedScene 
+@export var window_scene: PackedScene
 var window: CanvasLayer = null
 
 func _ready() -> void:
@@ -19,7 +18,6 @@ func _on_body_exited(body: Node) -> void:
 	if body is CharacterBody2D:
 		player_near = false
 		_close()
-		
 
 
 func _process(_delta: float) -> void:
@@ -28,11 +26,10 @@ func _process(_delta: float) -> void:
 			_close()
 		else:
 			_open()
-		
+
 func _open() -> void:
 	window = window_scene.instantiate()
 	add_child(window)
-	
 
 
 func _close() -> void:

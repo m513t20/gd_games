@@ -18,19 +18,19 @@ func _ready() -> void:
 
 func _refresh():
 	balance.text = "Balance %d" % Inventory.coins
-	
-	
+
+
 func _buy(item: ItemData):
 	if item.price > Inventory.coins:
 		result.text = "Не хватает денег!"
 		return
 	var left = Inventory.add_item(item)
-	if left > 0: 
+	if left > 0:
 		result.text = "Рюкзак полон!"
 		return
 	Inventory.add_coins(-item.price)
 	result.text = "Куплено %s" % item.display_name
-	
+
 func _sell(storage: ItemStorage, index: int, button: int) -> void:
 	if button != MOUSE_BUTTON_LEFT:
 		return

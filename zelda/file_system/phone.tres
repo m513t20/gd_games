@@ -9,5 +9,4 @@ id = &"1"
 display_name = "Телефон"
 icon = ExtResource("1_8kuel")
 max_stack = 1
-price = 30
 metadata/_custom_type_script = "uid://bsnqm7gbdm22h"

@@ -9,7 +9,6 @@ func _ready() -> void:
 	_update()
 
 
-
 func _update():
 	if Inventory.seller_angry and seller == null:
 		seller = seller_scene.instantiate()

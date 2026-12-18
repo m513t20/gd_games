@@ -58,7 +58,6 @@ func swap(a: int, b: int) -> void:
 	changed.emit()
 
 
-
 func transfer(index: int, target: ItemStorage) -> void:
 	var slot = slots[index]
 	if slot == null:

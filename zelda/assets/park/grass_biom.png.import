@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhj5tq0v38lbc"
-path="res://.godot/imported/lineup.png-e04e2360413e34545a35a655c4db4db0.ctex"
+uid="uid://baun6xbkd0rqv"
+path="res://.godot/imported/grass_biom.png-c3a83e492c01ffbaf040058a3f1699df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lineup.png"
-dest_files=["res://.godot/imported/lineup.png-e04e2360413e34545a35a655c4db4db0.ctex"]
+source_file="res://assets/park/grass_biom.png"
+dest_files=["res://.godot/imported/grass_biom.png-c3a83e492c01ffbaf040058a3f1699df.ctex"]
 
 [params]
 

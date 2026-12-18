@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func _refresh():
 	balance.text = "Balance %d" % Inventory.coins
-	
+
 func _play():
 	if Inventory.coins < BET:
 		result.text = "Не достаточно средств!"
@@ -25,4 +25,3 @@ func _play():
 		return
 	result.text = "Проигрышь -5("
 	Inventory.add_coins(-BET)
-	

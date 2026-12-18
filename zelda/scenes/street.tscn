@@ -195,6 +195,7 @@ destination = "apartment"
 
 [node name="ParkTeleport" parent="." unique_id=856922055 instance=ExtResource("teleport_scene")]
 position = Vector2(1032, 255)
+destination = "park"
 
 [node name="SellerSpawn" type="Marker2D" parent="." unique_id=1527925413]
 y_sort_enabled = true
