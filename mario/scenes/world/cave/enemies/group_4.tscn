@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://csbtu7usjo72f"]
+
+[ext_resource type="PackedScene" uid="uid://cglmawucfb8t8" path="res://scenes/enemies/demon.tscn" id="1_ldoqr"]
+
+[node name="Group4" type="Node2D" unique_id=1616874609]
+
+[node name="Demon" parent="." unique_id=1796888904 instance=ExtResource("1_ldoqr")]
+position = Vector2(9379, 442)
+active = false
+
+[node name="Demon2" parent="." unique_id=1524520146 instance=ExtResource("1_ldoqr")]
+position = Vector2(9733, 442)
+active = false
+
+[node name="Demon3" parent="." unique_id=1990322104 instance=ExtResource("1_ldoqr")]
+position = Vector2(10053, 447)
+active = false

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cuao5f2r2bnwy"]
 
 [ext_resource type="Script" uid="uid://dhsxd1goevive" path="res://main/main.gd" id="1_53q0u"]
+[ext_resource type="PackedScene" uid="uid://dd3r1kxhqxwx1" path="res://scenes/ui/base_ui.tscn" id="2_pjrb6"]
+[ext_resource type="PackedScene" uid="uid://daa7jpbs84mi" path="res://scenes/ui/menu.tscn" id="3_xwkvk"]
 
 [node name="Main" type="Node2D" unique_id=241051351]
 script = ExtResource("1_53q0u")
@@ -8,3 +10,10 @@ script = ExtResource("1_53q0u")
 [node name="World" type="Node2D" parent="." unique_id=885300362]
 
 [node name="Ui" type="CanvasLayer" parent="." unique_id=1672273900]
+
+[node name="BaseUi" parent="Ui" unique_id=470633477 instance=ExtResource("2_pjrb6")]
+visible = false
+
+[node name="Menu" parent="Ui" unique_id=674100295 instance=ExtResource("3_xwkvk")]
+
+[connection signal="started" from="Ui/Menu" to="." method="_on_menu_started"]

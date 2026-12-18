@@ -220,3 +220,6 @@ shape = SubResource("CircleShape2D_jgs68")
 top_level = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=611418831]
+limit_left = 0
+limit_top = 0
+limit_bottom = 883

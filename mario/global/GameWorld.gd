@@ -2,16 +2,16 @@ extends Node
 
 
 @onready var levels = {"test":"res://scenes/world/test.tscn",
-	"cave":"res://scenes/world/cave.tscn"
+	"cave":"res://scenes/world/cave/cave.tscn"
 }
 var world: Node2D = null
-var player: CharacterBody2D = null
-var current_level: Node2D 
+var player: BasePlayer = null
+var current_level: Node2D
 
 func _set_world(node: Node2D):
 	world = node
 
-func _set_player(character: CharacterBody2D):
+func _set_player(character: BasePlayer):
 	player = character
 
 func _load_level(name: String):

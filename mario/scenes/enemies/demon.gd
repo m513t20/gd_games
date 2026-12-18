@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const possesion_name = "demon"
+
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var projectile_spawn = $ProjectileSpawn
@@ -7,17 +9,19 @@ extends CharacterBody2D
 @onready var projectile_scene = preload("res://scenes/enemies/projectile.tscn")
 
 @export var attack_cooldown: float = 2.0
-var attack_timer: float = attack_cooldown
+@export var active: bool = true
 
+var attack_timer: float = attack_cooldown
 var is_facing_right = false
 
 func _ready() -> void:
 	sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
-	attack_timer -= delta
-	if attack_timer <= 0:
-		attack()
+	if active:
+		attack_timer -= delta
+		if attack_timer <= 0:
+			attack()
 	move_and_slide()
 
 

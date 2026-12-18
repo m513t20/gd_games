@@ -2,10 +2,16 @@ extends CharacterBody2D
 class_name BasePlayer
 
 signal possesed
+signal unpossesed
+signal health_updated
 
+var max_health = 3
+var current_health
 var speed = 300.0
 var jump_velocity = -400.0
 var facing_right: bool = true
+var action_desc: String
+var special_desc: String
 @export var gravity_scale: float = 1.0
 @export var sprite: AnimatedSprite2D
 @export var to_flip: Node2D
@@ -15,6 +21,9 @@ func _input(event: InputEvent) -> void:
 		action(event)
 	elif event.is_action("special_2"):
 		special(event)
+	elif event.is_action_pressed("unposses"):
+		unpossesed.emit()
+		
 		
 func base_process(delta: float) -> void:
 	# Add the gravity.
@@ -22,7 +31,7 @@ func base_process(delta: float) -> void:
 		velocity += get_gravity() * delta * gravity_scale
 
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 
 	# Get the input direction and handle the movement/deceleration.
@@ -45,7 +54,16 @@ func base_process(delta: float) -> void:
 	move_and_slide()
 
 func damage():
-	print("AAAAAAAAAA")
+	current_health -= 1
+	request_health_update()
+	if current_health <= 0:
+		die()
+
+func request_health_update():
+	health_updated.emit(max_health, current_health)
+
+func die():
+	pass
 
 func flip():
 	pass

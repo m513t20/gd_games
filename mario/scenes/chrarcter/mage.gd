@@ -1,5 +1,7 @@
 extends BasePlayer
 
+signal respawn
+
 @onready var damage_area = $Flipable/ChargeDamageArea/CollisionShape2D
 @onready var possesion_area = $Flipable/InteractPossesionArea/CollisionShape2D
 
@@ -13,8 +15,12 @@ var can_dash: bool = true
 
 
 func _ready() -> void:
+	action_desc = "dash"
+	special_desc = "posses enemy"
+	
 	gravity_scale -= 0.3
 	jump_velocity = -600
+	current_health = max_health
 	sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
@@ -54,10 +60,20 @@ func special(event: InputEvent):
 	use_timer = use_time
 	possesion_area.disabled = false
 
+func die() -> void:
+	set_physics_process(false)
+	sprite.stop()
+	sprite.play("death")
+	await sprite.animation_finished
+	respawn.emit()
+	queue_free()
+
 func _on_charge_damage_area_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and body.has_method("die"):
 		body.die()
 		dash_timer += dash_time / 2
+	elif body is StaticBody2D and body.has_method("destroy"):
+		body.destroy()
 
 func _on_interact_possesion_area_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
