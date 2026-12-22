@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bb44wadl0mfso"]
+
+[ext_resource type="PackedScene" uid="uid://b21glr18eki0o" path="res://scenes/enemies/cobold.tscn" id="1_smcgi"]
+[ext_resource type="PackedScene" uid="uid://cglmawucfb8t8" path="res://scenes/enemies/demon.tscn" id="2_7xhm1"]
+
+[node name="Group3" type="Node2D" unique_id=954479401]
+
+[node name="Cobold" parent="." unique_id=1145361845 instance=ExtResource("1_smcgi")]
+position = Vector2(6008, 364)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+collision_mask = 3
+
+[node name="Demon" parent="." unique_id=1796888904 instance=ExtResource("2_7xhm1")]
+position = Vector2(6852, 521)
+attack_cooldown = 4.0
+
+[node name="Demon2" parent="." unique_id=812762432 instance=ExtResource("2_7xhm1")]
+position = Vector2(8366, 551)
+
+[node name="Demon3" parent="." unique_id=1617660772 instance=ExtResource("2_7xhm1")]
+position = Vector2(9126, 511)
+attack_cooldown = 4.0
+
+[node name="Demon4" parent="." unique_id=1241538359 instance=ExtResource("2_7xhm1")]
+position = Vector2(9288, 439)
+attack_cooldown = 6.0

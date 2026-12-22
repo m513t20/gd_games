@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c8j6oaojeh65j"]
+
+[ext_resource type="Texture2D" uid="uid://cn4il5q416qhl" path="res://assets/items/phone.png" id="1_8kuel"]
+[ext_resource type="Script" uid="uid://bsnqm7gbdm22h" path="res://scripts/Inventory/item_data.gd" id="2_g5132"]
+
+[resource]
+script = ExtResource("2_g5132")
+id = &"1"
+display_name = "Телефон"
+icon = ExtResource("1_8kuel")
+max_stack = 1
+metadata/_custom_type_script = "uid://bsnqm7gbdm22h"

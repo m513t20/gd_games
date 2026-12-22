@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bs6h0tqmrh6y1"]
+
+[ext_resource type="Script" uid="uid://dhflx3qed14hp" path="res://scripts/park/park.gd" id="1_park"]
+[ext_resource type="TileSet" uid="uid://doyqrbgr6u4dk" path="res://assets/park/ground_tileset.tres" id="3_qirf7"]
+[ext_resource type="Texture2D" uid="uid://baun6xbkd0rqv" path="res://assets/park/grass_biom.png" id="4_vknrg"]
+[ext_resource type="Texture2D" uid="uid://2igoaw85pu4x" path="res://assets/park/Water.png" id="5_24o44"]
+[ext_resource type="PackedScene" uid="uid://clmugj003klsw" path="res://scenes/teleport.tscn" id="6_tp"]
+[ext_resource type="Texture2D" uid="uid://bmait4eamg5fi" path="res://assets/map/park_gate.png" id="7_gate"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2grc"]
+texture = ExtResource("5_24o44")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_vknrg"]
+sources/0 = SubResource("TileSetAtlasSource_e2grc")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vknrg"]
+texture = ExtResource("4_vknrg")
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/size_in_atlas = Vector2i(2, 2)
+1:0/0 = 0
+1:0/0/y_sort_origin = 8
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.3957615, 0.8992939, -0.35971832, 0.35971832, 4.3166103, 1.6187286, 2.877739, 10.431807, -0.5395756, 12.050535)
+3:0/size_in_atlas = Vector2i(2, 2)
+3:0/0 = 0
+3:0/0/y_sort_origin = 8
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.3957615, 4.856186, 0, 5.036045, 5.3957615, 5.036045, 3.956892, 13.489405, -3.5971746, 13.129688)
+0:3/0 = 0
+0:3/0/y_sort_origin = 4
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -1, 6, -1, 6, 6, -6, 6)
+1:3/0 = 0
+1:3/0/y_sort_origin = 4
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -1, 6, -1, 6, 6, -6, 6)
+
+[sub_resource type="TileSet" id="TileSet_1dy13"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_vknrg")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(36, 111)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(120, 24)
+
+[node name="Park" type="Node2D" unique_id=1979278077]
+y_sort_enabled = true
+script = ExtResource("1_park")
+
+[node name="Water" type="TileMapLayer" parent="." unique_id=376669506]
+z_index = -2
+texture_filter = 1
+scale = Vector2(3, 3)
+tile_set = SubResource("TileSet_vknrg")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1260194839]
+z_index = -1
+texture_filter = 1
+scale = Vector2(3, 3)
+tile_set = ExtResource("3_qirf7")
+
+[node name="Decorations" type="TileMapLayer" parent="." unique_id=1493573942]
+y_sort_enabled = true
+texture_filter = 1
+scale = Vector2(3, 3)
+tile_set = SubResource("TileSet_1dy13")
+
+[node name="Teleport" parent="." unique_id=604519037 instance=ExtResource("6_tp")]
+destination = "street"
+
+[node name="Gate" type="Sprite2D" parent="Teleport" unique_id=993680266]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, -48)
+scale = Vector2(3, 3)
+texture = ExtResource("7_gate")
+
+[node name="GateWalls" type="StaticBody2D" parent="Teleport" unique_id=1189431992]
+
+[node name="Left" type="CollisionShape2D" parent="Teleport/GateWalls" unique_id=1959650002]
+position = Vector2(-78, -7.5)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Right" type="CollisionShape2D" parent="Teleport/GateWalls" unique_id=69378788]
+position = Vector2(78, -7.5)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Back" type="CollisionShape2D" parent="Teleport/GateWalls" unique_id=1743390409]
+position = Vector2(0, -51)
+shape = SubResource("RectangleShape2D_back")

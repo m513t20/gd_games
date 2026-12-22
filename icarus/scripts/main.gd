@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var icarus = $Icarus
 @onready var obstacles = $Obstacles
+@onready var score_label = $Score
 @onready var obstacle_scene = preload("res://scenes/obstacle.tscn")
 var last_spawned: Node2D
 var score: int
@@ -40,4 +41,4 @@ func spawn_tube():
 func update_score(node: Node):
 	if node == icarus:
 		score += 1
-		print(score)
+		score_label.text = "Score: %s" % str(score)

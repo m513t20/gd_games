@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cxb7jgnqu7lsi"]
+
+[ext_resource type="Script" uid="uid://d2mhf1hxl83sf" path="res://scripts/Window/chest_window.gd" id="1_cw"]
+[ext_resource type="Script" uid="uid://vyjlevh76blw" path="res://scripts/Inventory/storage_grid.gd" id="2_grid"]
+
+[node name="ChestWindow" type="CanvasLayer" unique_id=1204518811]
+script = ExtResource("1_cw")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1204518812]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1204518813]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1204518814]
+layout_mode = 2
+
+[node name="ChestTitle" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1204518815]
+layout_mode = 2
+text = "Шкаф"
+
+[node name="ChestGrid" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1204518816]
+layout_mode = 2
+columns = 4
+script = ExtResource("2_grid")
+
+[node name="BagTitle" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1204518817]
+layout_mode = 2
+text = "Рюкзак"
+
+[node name="BagGrid" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1204518818]
+layout_mode = 2
+columns = 5
+script = ExtResource("2_grid")
+
+[node name="Hint" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1204518819]
+layout_mode = 2
+text = "Левый клик — переложить   E — закрыть"

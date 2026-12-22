@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://fy4eyu70csjs"]
+
+[ext_resource type="Texture2D" uid="uid://d3041c0wir63e" path="res://assets/items/microwave.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://bsnqm7gbdm22h" path="res://scripts/Inventory/item_data.gd" id="2_3ewe2"]
+
+[resource]
+script = ExtResource("2_3ewe2")
+id = &"microwave"
+display_name = "Микроволновка"
+icon = ExtResource("1_icon")
+max_stack = 1
+price = 50
+metadata/_custom_type_script = "uid://bsnqm7gbdm22h"

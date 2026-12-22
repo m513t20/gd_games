@@ -25,6 +25,10 @@ region = Rect2(444, 0, 148, 96)
 atlas = ExtResource("1_ms8m8")
 region = Rect2(592, 0, 148, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kep8y"]
+atlas = ExtResource("3_e7hby")
+region = Rect2(1036, 0, 148, 96)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_wcnac"]
 atlas = ExtResource("2_kep8y")
 region = Rect2(0, 0, 148, 96)
@@ -48,6 +52,10 @@ region = Rect2(592, 0, 148, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_wbdpo"]
 atlas = ExtResource("2_kep8y")
 region = Rect2(740, 0, 148, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7hby"]
+atlas = ExtResource("3_e7hby")
+region = Rect2(0, 0, 148, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_whvjl"]
 atlas = ExtResource("3_e7hby")
@@ -105,6 +113,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_kep8y")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_wcnac")
 }, {
 "duration": 1.0,
@@ -124,6 +140,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7hby")
+}],
+"loop": 1,
+"name": &"jump",
 "speed": 12.0
 }, {
 "frames": [{
@@ -156,6 +180,10 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bg48a"]
+radius = 12.0
+height = 46.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bwjq3"]
 height = 54.0
 
@@ -164,7 +192,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/path = NodePath("Flippable/AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -176,7 +204,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/path = NodePath("Flippable/AnimatedSprite2D:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -188,7 +216,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/path = NodePath("Flippable/AnimatedSprite2D:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -200,7 +228,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("AnimatedSprite2D:position")
+tracks/3/path = NodePath("Flippable/AnimatedSprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -216,7 +244,7 @@ length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/path = NodePath("Flippable/AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -228,7 +256,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/path = NodePath("Flippable/AnimatedSprite2D:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -240,7 +268,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/path = NodePath("Flippable/AnimatedSprite2D:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -252,7 +280,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("AnimatedSprite2D:position")
+tracks/3/path = NodePath("Flippable/AnimatedSprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -272,17 +300,28 @@ _data = {
 &"idle": SubResource("Animation_e7hby")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bg48a"]
-radius = 12.0
-height = 46.0
-
-[node name="Cobold" type="CharacterBody2D" unique_id=1145361845]
+[node name="Cobold" type="CharacterBody2D" unique_id=1145361845 node_paths=PackedStringArray("sprite", "to_flip")]
+position = Vector2(14, -13)
 collision_layer = 2
 script = ExtResource("1_kep8y")
+sprite = NodePath("Flippable/AnimatedSprite2D")
+to_flip = NodePath("Flippable")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1649778540]
+[node name="Flippable" type="Node2D" parent="." unique_id=2057664526]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Flippable" unique_id=1649778540]
 sprite_frames = SubResource("SpriteFrames_bwjq3")
-animation = &"atack"
+animation = &"fall"
+
+[node name="Attack" type="Area2D" parent="Flippable" unique_id=2040779385]
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flippable/Attack" unique_id=2030041566]
+position = Vector2(18, 18)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bg48a")
+disabled = true
+debug_color = Color(0.9695274, 0, 0.46390176, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589191908]
 position = Vector2(-14, 13)
@@ -292,14 +331,4 @@ shape = SubResource("CapsuleShape2D_bwjq3")
 active = false
 libraries/ = SubResource("AnimationLibrary_e7hby")
 
-[node name="Attack" type="Area2D" parent="." unique_id=2040779385]
-collision_mask = 5
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=2030041566]
-position = Vector2(18, 18)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_bg48a")
-disabled = true
-debug_color = Color(0.9695274, 0, 0.46390176, 0.41960785)
-
-[connection signal="body_entered" from="Attack" to="." method="_on_attack_body_entered"]
+[connection signal="body_entered" from="Flippable/Attack" to="." method="_on_attack_body_entered"]

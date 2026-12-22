@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d4hrp5vvrwatq"]
+
+[ext_resource type="Script" uid="uid://dfkidt3l05i2k" path="res://scenes/items/crate.gd" id="1_bracq"]
+[ext_resource type="Texture2D" uid="uid://cjpp25ftw7jcx" path="res://assets/cave/mainlev_build.png" id="1_nsb02"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bwjq3"]
+size = Vector2(48, 48)
+
+[node name="Crate" type="StaticBody2D" unique_id=1238465172]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_bracq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=996151138]
+texture = ExtResource("1_nsb02")
+region_enabled = true
+region_rect = Rect2(752, 96, 48, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=96895969]
+shape = SubResource("RectangleShape2D_bwjq3")

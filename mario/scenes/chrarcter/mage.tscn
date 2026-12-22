@@ -447,7 +447,7 @@ to_flip = NodePath("Flipable")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Flipable" unique_id=948285444]
 position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_bwjq3")
-animation = &"dash"
+animation = &"death"
 
 [node name="ChargeDamageArea" type="Area2D" parent="Flipable" unique_id=957605490]
 collision_layer = 4
@@ -474,6 +474,9 @@ shape = SubResource("CapsuleShape2D_bg48a")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=665563350]
 position = Vector2(-1, -48.5)
+limit_left = 0
+limit_top = 0
+limit_bottom = 883
 
 [connection signal="body_entered" from="Flipable/ChargeDamageArea" to="." method="_on_charge_damage_area_body_entered"]
 [connection signal="body_entered" from="Flipable/InteractPossesionArea" to="." method="_on_interact_possesion_area_body_entered"]

@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://cixwgfe6mu83c"]
+
+[ext_resource type="FontFile" uid="uid://p5gnibe75r0c" path="res://assets/fonts/Sta.Toasty_font .ttf" id="1_tf8oi"]
+
+[resource]
+default_font = ExtResource("1_tf8oi")
+default_font_size = 25

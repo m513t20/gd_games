@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ckmxetk6brgv5"]
+
+[ext_resource type="Texture2D" uid="uid://cbfuyv5spw7gw" path="res://assets/items/laptop.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://bsnqm7gbdm22h" path="res://scripts/Inventory/item_data.gd" id="2_5e6d3"]
+
+[resource]
+script = ExtResource("2_5e6d3")
+id = &"laptop"
+display_name = "Ноутбук"
+icon = ExtResource("1_icon")
+max_stack = 1
+price = 80
+metadata/_custom_type_script = "uid://bsnqm7gbdm22h"

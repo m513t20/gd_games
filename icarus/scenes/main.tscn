@@ -2,9 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bbrpsycqdfvid" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://dr5tux0sbekcf" path="res://scenes/icarus.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://daa7jpbs84mi" path="res://scenes/ui/menu.tscn" id="3_sugp2"]
+[ext_resource type="FontFile" uid="uid://p5gnibe75r0c" path="res://assets/fonts/Sta.Toasty_font .ttf" id="4_jyhfs"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bwjq3"]
 distance = -7.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bg48a"]
+normal = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_tbgi4"]
+default_font = ExtResource("4_jyhfs")
 
 [node name="Main" type="Node2D" unique_id=1249617588]
 position = Vector2(0, 1)
@@ -28,4 +36,22 @@ position = Vector2(0, 638)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/StaticBody2D" unique_id=1376149773]
 shape = SubResource("WorldBoundaryShape2D_bwjq3")
 
+[node name="Node2D" type="Node2D" parent="." unique_id=357431233]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=283575484]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D" unique_id=410088318]
+position = Vector2(516, -65)
+shape = SubResource("WorldBoundaryShape2D_bg48a")
+
 [node name="Obstacles" type="Node2D" parent="." unique_id=1579139598]
+
+[node name="Menu" parent="." unique_id=674100295 instance=ExtResource("3_sugp2")]
+
+[node name="Score" type="Label" parent="." unique_id=297819146]
+offset_left = 560.0
+offset_top = 39.0
+offset_right = 600.0
+offset_bottom = 62.0
+theme = SubResource("Theme_tbgi4")
+horizontal_alignment = 1

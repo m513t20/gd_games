@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://chjn2g65w1ykq"]
+
+[ext_resource type="Script" uid="uid://cprf08i6qltpi" path="res://scripts/Window/casino_window.gd" id="1_tcwa7"]
+
+[node name="CasinoWindow" type="CanvasLayer" unique_id=1600156414]
+script = ExtResource("1_tcwa7")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=98975024]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1768113094]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=198751144]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=560604886]
+layout_mode = 2
+text = "Casino"
+
+[node name="Balance" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=958886889]
+layout_mode = 2
+text = "Монеты: 0"
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1196967716]
+layout_mode = 2
+text = "Играть"
+
+[node name="Result" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1956875366]
+layout_mode = 2

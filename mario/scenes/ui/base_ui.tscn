@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dd3r1kxhqxwx1"]
+
+[ext_resource type="Script" uid="uid://cuglcah1gx6vr" path="res://scenes/ui/base_ui.gd" id="1_mlarl"]
+[ext_resource type="Texture2D" uid="uid://cr0mkp1tgkk58" path="res://assets/icons/health_full.png" id="2_c27s1"]
+[ext_resource type="Texture2D" uid="uid://cjhuni3yr0f3w" path="res://assets/icons/health_lost.png" id="3_1p282"]
+[ext_resource type="Texture2D" uid="uid://cyqjojqhj4kvh" path="res://assets/icons/mouse.png" id="4_gio60"]
+[ext_resource type="Theme" uid="uid://cixwgfe6mu83c" path="res://assets/menu_theme.tres" id="5_ee4hu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwjq3"]
+atlas = ExtResource("4_gio60")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg48a"]
+atlas = ExtResource("4_gio60")
+region = Rect2(32, 0, 16, 16)
+
+[node name="BaseUi" type="Node2D" unique_id=470633477]
+script = ExtResource("1_mlarl")
+health_texture = ExtResource("2_c27s1")
+lost_health_texture = ExtResource("3_1p282")
+
+[node name="Panel" type="Panel" parent="." unique_id=1443350403]
+offset_right = 270.0
+offset_bottom = 71.0
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=685651769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Controls" type="Panel" parent="." unique_id=790847733]
+offset_top = 508.0
+offset_right = 288.0
+offset_bottom = 644.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Controls" unique_id=1777057369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Action" type="HBoxContainer" parent="Controls/VBoxContainer" unique_id=1621623912]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="Controls/VBoxContainer/Action" unique_id=584447723]
+layout_mode = 2
+texture = SubResource("AtlasTexture_bwjq3")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Controls/VBoxContainer/Action" unique_id=601480188]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_ee4hu")
+
+[node name="Special" type="HBoxContainer" parent="Controls/VBoxContainer" unique_id=555405939]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="Controls/VBoxContainer/Special" unique_id=38234210]
+layout_mode = 2
+texture = SubResource("AtlasTexture_bg48a")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Controls/VBoxContainer/Special" unique_id=1519272261]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_ee4hu")

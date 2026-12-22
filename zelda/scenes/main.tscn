@@ -1,12 +1,14 @@
-[gd_scene format=3 uid="uid://537bak6ypk2y"]
+[gd_scene format=3 uid="uid://qer2c5qwjjuh"]
 
-[ext_resource type="PackedScene" uid="uid://cta86jp0lmhke" path="res://scenes/character_body_2d.tscn" id="1_o5qli"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://cnfbrbhdb4to" path="res://scenes/inventory.tscn" id="3_sugp2"]
 
-[node name="Node2D" type="Node2D" unique_id=2000523728]
+[node name="Main" type="Node2D" unique_id=920274252]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_main")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=521918277]
-offset_right = 1153.0
-offset_bottom = 647.0
+[node name="World" type="Node2D" parent="." unique_id=408229564]
+y_sort_enabled = true
 
-[node name="CharacterBody2D" parent="." unique_id=445647955 instance=ExtResource("1_o5qli")]
-position = Vector2(533, 310)
+[node name="Inventory" parent="." unique_id=224963977 instance=ExtResource("3_sugp2")]

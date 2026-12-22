@@ -10,10 +10,15 @@ var is_flying: bool = false
 var collision_abs_position_x: int
 
 func _ready() -> void:
+	action_desc = "shoot"
+	special_desc = "fly (hold)"
+	
+	speed = 180
 	jump_velocity = 0
 	collision_abs_position_x = abs(collision.position.x)
+	max_health = 2
+	current_health = max_health
 	sprite.play("idle")
-	print(to_flip.scale)
 
 func _physics_process(delta: float) -> void:
 	if is_attacking:
@@ -60,6 +65,9 @@ func special(event: InputEvent):
 	elif event.is_action_released("special_2"):
 		is_flying = false
 
-func _on_attack_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D and body.has_method("die"):
-		body.die()
+func die() -> void:
+	set_physics_process(false)
+	sprite.stop()
+	sprite.play("death")
+	await sprite.animation_finished
+	unpossesed.emit()

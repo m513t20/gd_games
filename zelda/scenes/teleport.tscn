@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://clmugj003klsw"]
+
+[ext_resource type="Script" uid="uid://cr74sqyngm4rk" path="res://scripts/teleport.gd" id="1_tp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tp"]
+size = Vector2(60, 60)
+
+[node name="Teleport" type="Node2D" unique_id=863777029]
+y_sort_enabled = true
+script = ExtResource("1_tp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1205525560]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1984149329]
+shape = SubResource("RectangleShape2D_tp")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

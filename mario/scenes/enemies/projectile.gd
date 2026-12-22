@@ -36,5 +36,7 @@ func _on_body_entered(body: Node2D) -> void:
 		else:
 			body.damage()
 	elif body is CharacterBody2D and is_paried and body.has_method("die"):
-		body.die()
+		body.die.call_deferred()
+	elif body is StaticBody2D and is_paried and body.has_method("destroy"):
+		body.destroy()
 	queue_free()
