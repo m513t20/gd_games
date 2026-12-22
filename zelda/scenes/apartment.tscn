@@ -19,12 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://cktepealrs8ne" path="res://assets/map/sofa.png" id="19_sofa"]
 [ext_resource type="Texture2D" uid="uid://deklscdat5jf2" path="res://assets/map/coffee_table.png" id="20_coffee_table"]
 [ext_resource type="Texture2D" uid="uid://coenh4bqehlsh" path="res://assets/map/floor_lamp.png" id="21_floor_lamp"]
-[ext_resource type="Resource" path="res://file_system/laptop.tres" id="item_laptop"]
-[ext_resource type="Resource" path="res://file_system/microwave.tres" id="item_microwave"]
+[ext_resource type="Resource" uid="uid://ckmxetk6brgv5" path="res://file_system/laptop.tres" id="item_laptop"]
+[ext_resource type="Resource" uid="uid://fy4eyu70csjs" path="res://file_system/microwave.tres" id="item_microwave"]
 [ext_resource type="Resource" uid="uid://cq37sequi4jxi" path="res://file_system/TV.tres" id="item_tv"]
 [ext_resource type="Script" uid="uid://b520knu5puq65" path="res://scripts/level.gd" id="level_script"]
 [ext_resource type="PackedScene" uid="uid://ih26r87rre1r" path="res://scenes/pickup.tscn" id="pickup_scene"]
-[ext_resource type="PackedScene" path="res://scenes/teleport.tscn" id="teleport_scene"]
+[ext_resource type="PackedScene" uid="uid://clmugj003klsw" path="res://scenes/teleport.tscn" id="teleport_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(1152, 120)
@@ -372,14 +372,17 @@ y_sort_enabled = true
 position = Vector2(858, 84)
 
 [node name="Sprite2D" type="Sprite2D" parent="TvStand" unique_id=1429312984]
-position = Vector2(0, 51)
+y_sort_enabled = true
+position = Vector2(1, 55)
 scale = Vector2(3, 3)
 texture = ExtResource("17_tv_stand")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="TvStand" unique_id=542292975]
+y_sort_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TvStand/StaticBody2D" unique_id=1166042002]
-position = Vector2(0, 54)
+y_sort_enabled = true
+position = Vector2(1, 52)
 shape = SubResource("RectangleShape2D_22")
 
 [node name="Bookshelf" type="Node2D" parent="." unique_id=1561147818]
@@ -458,7 +461,7 @@ position = Vector2(0, 54)
 shape = SubResource("RectangleShape2D_27")
 
 [node name="Tv" parent="." unique_id=1163254275 instance=ExtResource("pickup_scene")]
-position = Vector2(858, 138)
+position = Vector2(859, 136)
 scale = Vector2(3, 3)
 item = ExtResource("item_tv")
 sprite_offset = Vector2(0, -19)

@@ -155,6 +155,7 @@ y_sort_enabled = true
 position = Vector2(1032, 150)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParkGate" unique_id=106830358]
+y_sort_enabled = true
 position = Vector2(0, 54)
 scale = Vector2(3, 3)
 texture = ExtResource("6_park_gate")
