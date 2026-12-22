@@ -5,6 +5,9 @@ const WIN_SCORE := 5
 var scores := Vector2i.ZERO
 var serve_direction: float = 1.0
 
+var last_ball_x := 0.0
+var stuck_time := 0.0
+
 @onready var ball = $Ball
 @onready var serve_timer: Timer = $ServeTimer
 @onready var left_score: Label = $HUD/LeftScore
@@ -66,9 +69,23 @@ func _on_goal_scored(player: int) -> void:
 
 func _start_round() -> void:
 	ball.reset(get_viewport_rect().size / 2.0)
+	last_ball_x = ball.position.x
+	stuck_time = 0.0
 	serve_timer.start()
 
 
 func _on_serve_timeout() -> void:
 	ball.serve(serve_direction)
-
+	
+func _physics_process(delta: float) -> void:
+	if $Menu.visible or not serve_timer.is_stopped():
+		return
+	
+	if absf(ball.position.x - last_ball_x) >= 5.0:
+		last_ball_x = ball.position.x
+		stuck_time = 0
+		return
+		
+	stuck_time += delta
+	if stuck_time >= 2:
+		_start_round()
