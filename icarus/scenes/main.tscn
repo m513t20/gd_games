@@ -8,6 +8,9 @@
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bwjq3"]
 distance = -7.0
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bg48a"]
+normal = Vector2(0, 1)
+
 [sub_resource type="Theme" id="Theme_tbgi4"]
 default_font = ExtResource("4_jyhfs")
 
@@ -32,6 +35,14 @@ position = Vector2(0, 638)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/StaticBody2D" unique_id=1376149773]
 shape = SubResource("WorldBoundaryShape2D_bwjq3")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=357431233]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=283575484]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D" unique_id=410088318]
+position = Vector2(516, -65)
+shape = SubResource("WorldBoundaryShape2D_bg48a")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1579139598]
 
