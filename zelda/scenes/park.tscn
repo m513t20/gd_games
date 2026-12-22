@@ -42,6 +42,12 @@ texture = ExtResource("4_vknrg")
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_vknrg")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
+size = Vector2(36, 111)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(120, 24)
+
 [node name="Park" type="Node2D" unique_id=1979278077]
 y_sort_enabled = true
 script = ExtResource("1_park")
@@ -73,3 +79,17 @@ texture_filter = 1
 position = Vector2(0, -48)
 scale = Vector2(3, 3)
 texture = ExtResource("7_gate")
+
+[node name="GateWalls" type="StaticBody2D" parent="Teleport" unique_id=1189431992]
+
+[node name="Left" type="CollisionShape2D" parent="Teleport/GateWalls" unique_id=1959650002]
+position = Vector2(-78, -7.5)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Right" type="CollisionShape2D" parent="Teleport/GateWalls" unique_id=69378788]
+position = Vector2(78, -7.5)
+shape = SubResource("RectangleShape2D_pillar")
+
+[node name="Back" type="CollisionShape2D" parent="Teleport/GateWalls" unique_id=1743390409]
+position = Vector2(0, -51)
+shape = SubResource("RectangleShape2D_back")

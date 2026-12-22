@@ -44,6 +44,15 @@ size = Vector2(108, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
 size = Vector2(36, 18)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pde7c"]
+size = Vector2(20, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygao5"]
+size = Vector2(138, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_77yyj"]
+size = Vector2(20, 126)
+
 [node name="Street" type="Node2D" unique_id=454226307]
 y_sort_enabled = true
 texture_filter = 1
@@ -196,6 +205,20 @@ destination = "apartment"
 [node name="ParkTeleport" parent="." unique_id=856922055 instance=ExtResource("teleport_scene")]
 position = Vector2(1032, 255)
 destination = "park"
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="ParkTeleport" unique_id=651474451]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParkTeleport/StaticBody2D2" unique_id=1168265354]
+position = Vector2(-81, -24)
+shape = SubResource("RectangleShape2D_pde7c")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ParkTeleport/StaticBody2D2" unique_id=1845912834]
+position = Vector2(-1, -43)
+shape = SubResource("RectangleShape2D_ygao5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ParkTeleport/StaticBody2D2" unique_id=149763391]
+position = Vector2(81, -24)
+shape = SubResource("RectangleShape2D_77yyj")
 
 [node name="SellerSpawn" type="Marker2D" parent="." unique_id=1527925413]
 y_sort_enabled = true

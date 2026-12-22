@@ -30,5 +30,5 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if entered and not timer:
 		if destination:
-			timer = get_tree().create_timer(1.0)
+			timer = get_tree().create_timer(0.5)
 			timer.timeout.connect(_teleport.bind(timer))
