@@ -7,6 +7,7 @@ var dragging = false
 var flying = false
 @onready var bird = $Projectile
 @onready var origin = $Slingshot/LaunchPoint
+@onready var band = $Slingshot/Band
 
 func _input(event):
 	if not active or flying:
@@ -17,6 +18,7 @@ func _input(event):
 		elif dragging:
 			dragging = false
 			aim()
+			band.set_point_position(1, band.to_local(origin.global_position))
 			var pull = origin.global_position - bird.position
 			if pull.x < 12:
 				bird.position = origin.global_position
@@ -33,6 +35,7 @@ func aim():
 	if pull.length() > 140:
 		pull = pull.normalized() * 140
 	bird.position = origin.global_position + pull
+	band.set_point_position(1, band.to_local(bird.global_position))
 
 func _process(_delta):
 	if dragging:
